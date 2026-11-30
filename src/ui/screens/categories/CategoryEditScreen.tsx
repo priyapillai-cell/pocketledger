@@ -37,7 +37,7 @@ export function CategoryEditScreen() {
   const [type, setType] = useState<CategoryType>(
     existing?.type ?? (params.type === 'income' ? 'income' : 'expense'),
   );
-  const [color, setColor] = useState(existing?.color ?? PALETTE[5] ?? '#1E88E5');
+  const [color, setColor] = useState(existing?.color ?? PALETTE[5] ?? '#4A6FA5');
   const [icon, setIcon] = useState(existing?.icon ?? 'shape-outline');
   const [errors, setErrors] = useState<CategoryFieldErrors>({});
   const [saving, setSaving] = useState(false);

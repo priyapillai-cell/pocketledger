@@ -25,7 +25,7 @@ export function describeTransaction(tx: Transaction, lookups: RowLookups) {
       return {
         title: t('transactions.transferLabel', { from: account?.name ?? '?', to: to?.name ?? '?' }),
         icon: 'swap-horizontal',
-        color: '#546E7A',
+        color: '#6E6E6E',
         amountText: money(tx.amount, currency),
         secondaryAmount:
           to && to.currency !== currency ? money(tx.toAmount ?? tx.amount, to.currency) : null,
@@ -39,7 +39,7 @@ export function describeTransaction(tx: Transaction, lookups: RowLookups) {
       return {
         title: category?.name ?? t('transactions.uncategorized'),
         icon: category?.icon ?? 'help',
-        color: category?.color ?? '#757575',
+        color: category?.color ?? '#6E6E6E',
         amountText: money(tx.type === 'expense' ? -tx.amount : tx.amount, currency, 'always'),
         secondaryAmount: null,
         tone: tx.type,

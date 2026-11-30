@@ -1,5 +1,37 @@
 import type { SqlDatabase } from './sqlDatabase';
 
+/** Earlier bright category/account colours and the muted palette colour that replaces each. */
+const RETIRED_COLORS: Readonly<Record<string, string>> = {
+  '#E53935': '#C0504D',
+  '#D81B60': '#B05A7A',
+  '#AD1457': '#B05A7A',
+  '#8E24AA': '#7A5FA0',
+  '#5E35B1': '#7A5FA0',
+  '#3949AB': '#4A6FA5',
+  '#1E88E5': '#4A6FA5',
+  '#039BE5': '#4A6FA5',
+  '#00ACC1': '#3E8582',
+  '#00897B': '#3E8582',
+  '#43A047': '#5B8C5A',
+  '#2E7D32': '#5B8C5A',
+  '#7CB342': '#5B8C5A',
+  '#C0CA33': '#B08D2B',
+  '#F9A825': '#B08D2B',
+  '#FB8C00': '#D27D2D',
+  '#F4511E': '#D27D2D',
+  '#6D4C41': '#8C6E5D',
+  '#8D6E63': '#8C6E5D',
+  '#757575': '#6E6E6E',
+  '#546E7A': '#6E6E6E',
+};
+
+function recolor(table: 'categories' | 'accounts'): string {
+  const cases = Object.entries(RETIRED_COLORS)
+    .map(([from, to]) => `WHEN '${from}' THEN '${to}'`)
+    .join(' ');
+  return `UPDATE ${table} SET color = CASE UPPER(color) ${cases} ELSE color END;`;
+}
+
 /**
  * Ordered, append-only schema migrations. Index + 1 is the schema version stored in
  * `PRAGMA user_version`. Never edit a released migration; add a new one instead.
@@ -95,6 +127,7 @@ export const MIGRATIONS: readonly string[] = [
     value TEXT NOT NULL
   );
   `,
+  `${recolor('categories')} ${recolor('accounts')}`,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;
