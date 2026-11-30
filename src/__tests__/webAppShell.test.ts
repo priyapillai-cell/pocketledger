@@ -28,8 +28,10 @@ describe('web app shell', () => {
   });
 
   it('ships no app icon images', () => {
+    expect(html).toContain('<link rel="icon" href="data:," />');
     expect(html).not.toContain('apple-touch-icon');
     expect(manifest.icons).toBeUndefined();
     expect(existsSync(join(publicDir, 'apple-touch-icon.png'))).toBe(false);
+    expect(existsSync(join(publicDir, 'favicon.ico'))).toBe(false);
   });
 });
