@@ -1,4 +1,4 @@
-# Pocket ledger
+# Pocket Ledger
 
 A fast, offline-first personal expense tracker. Everything is stored on the device in SQLite: no
 sign-up, no backend server, no ads and no analytics.
