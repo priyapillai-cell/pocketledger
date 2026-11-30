@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { alternatingColor } from '@/domain/categoryColors';
 import type { CategoryType } from '@/domain/types';
 import { MAX_NAME_LENGTH } from '@/domain/validation';
 import { t } from '@/i18n';
@@ -20,9 +21,8 @@ import { Button } from '../../components/Button';
 import { CategoryIcon } from '../../components/CategoryIcon';
 import { FieldLabel, TextField } from '../../components/FormField';
 import { ModalHeader } from '../../components/ModalHeader';
-import { ColorPicker, IconPicker } from '../../components/Pickers';
+import { IconPicker } from '../../components/Pickers';
 import { SegmentedControl } from '../../components/SegmentedControl';
-import { PALETTE } from '../../theme/theme';
 import { useTheme } from '../../theme/ThemeProvider';
 import { showAlert } from '../../dialogs';
 import { confirmDeleteCategory } from './confirmDeleteCategory';
@@ -37,7 +37,10 @@ export function CategoryEditScreen() {
   const [type, setType] = useState<CategoryType>(
     existing?.type ?? (params.type === 'income' ? 'income' : 'expense'),
   );
-  const [color, setColor] = useState(existing?.color ?? PALETTE[5] ?? '#4A6FA5');
+  const activeOfType = useAppStore(
+    (s) => s.categories.filter((c) => c.type === type && !c.isArchived).length,
+  );
+  const color = existing?.color ?? alternatingColor(activeOfType);
   const [icon, setIcon] = useState(existing?.icon ?? 'shape-outline');
   const [errors, setErrors] = useState<CategoryFieldErrors>({});
   const [saving, setSaving] = useState(false);
@@ -109,8 +112,6 @@ export function CategoryEditScreen() {
           autoFocus={!existing}
           error={errors.name}
         />
-        <FieldLabel>{t('categories.color')}</FieldLabel>
-        <ColorPicker value={color} onChange={setColor} />
         <FieldLabel>{t('categories.icon')}</FieldLabel>
         <IconPicker value={icon} color={color} onChange={setIcon} />
         {existing ? (
