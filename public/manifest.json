@@ -1,0 +1,10 @@
+{
+  "name": "Pocket ledger",
+  "short_name": "Pocket ledger",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F6F8",
+  "theme_color": "#FFFFFF"
+}
