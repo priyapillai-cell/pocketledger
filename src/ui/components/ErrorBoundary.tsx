@@ -39,7 +39,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!this.state.error) return this.props.children;
     return (
       <View style={styles.container} accessibilityRole="alert">
-        <Icon name="alert-circle-outline" size={48} color="#C62828" />
+        <Icon name="alert-circle-outline" size={48} color="#B3261E" />
         <AppText variant="title" align="center">
           {t('common.somethingWentWrong')}
         </AppText>

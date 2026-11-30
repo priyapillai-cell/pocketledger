@@ -57,7 +57,7 @@ export function AccountEditScreen() {
   const [balanceText, setBalanceText] = useState(
     existing ? toMajorString(existing.initialBalance, existing.currency) : '',
   );
-  const [color, setColor] = useState(existing?.color ?? PALETTE[8] ?? '#00897B');
+  const [color, setColor] = useState(existing?.color ?? PALETTE[4] ?? '#3E8582');
   const [icon, setIcon] = useState(existing?.icon ?? 'wallet');
   const [includeInTotal, setIncludeInTotal] = useState(existing?.includeInTotal ?? true);
   const [errors, setErrors] = useState<AccountFieldErrors & { balanceText?: 'invalidNumber' }>({});

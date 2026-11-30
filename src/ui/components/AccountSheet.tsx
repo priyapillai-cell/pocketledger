@@ -45,7 +45,7 @@ export function AccountSheet({
       list.unshift({
         value: ALL_ACCOUNTS,
         label: t('home.allAccounts'),
-        leading: <CategoryIcon icon="wallet-outline" color="#546E7A" size={36} />,
+        leading: <CategoryIcon icon="wallet-outline" color="#6E6E6E" size={36} />,
       });
     }
     return list;

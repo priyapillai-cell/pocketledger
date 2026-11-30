@@ -16,6 +16,10 @@ it('uses unique, well-formed palette colours', () => {
   expect(PALETTE.every((c) => /^#[0-9A-F]{6}$/i.test(c))).toBe(true);
 });
 
+it('seeds categories with palette colours only', () => {
+  expect(DEFAULT_CATEGORIES.filter((c) => !PALETTE.includes(c.color))).toEqual([]);
+});
+
 it('defines the same colour roles for light and dark themes', () => {
   expect(Object.keys(darkTheme.colors).sort()).toEqual(Object.keys(lightTheme.colors).sort());
 });
