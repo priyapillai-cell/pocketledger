@@ -5,6 +5,7 @@ import { accountFlows, listAccounts } from '@/db/repositories/accountRepository'
 import { listCategories } from '@/db/repositories/categoryRepository';
 import { loadSettings } from '@/db/repositories/settingsRepository';
 import { computeBalances } from '@/domain/balance';
+import { withAlternatingColors } from '@/domain/categoryColors';
 import {
   type Account,
   type Category,
@@ -52,7 +53,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({
       settings,
       accounts,
-      categories,
+      categories: withAlternatingColors(categories),
       balances: computeBalances(accounts, flows),
       dataVersion: get().dataVersion + 1,
     });

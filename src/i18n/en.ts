@@ -177,7 +177,6 @@ export const en = {
     name: 'Name',
     type: 'Type',
     icon: 'Icon',
-    color: 'Color',
     archivedSection: 'Archived',
     archiveConfirm: 'Archive this category?',
     archiveConfirmBody:
